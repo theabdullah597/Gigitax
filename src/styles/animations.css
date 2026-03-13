@@ -1,0 +1,144 @@
+/* ==========================================================================
+   Animations CSS 
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Keyframes
+   -------------------------------------------------------------------------- */
+@keyframes float {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(2deg);
+    }
+
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+}
+
+@keyframes pulse-soft {
+    0% {
+        opacity: 0.8;
+        transform: scale(0.98);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.02);
+    }
+
+    100% {
+        opacity: 0.8;
+        transform: scale(0.98);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Animation Classes
+   -------------------------------------------------------------------------- */
+.animate-float {
+    animation: float 8s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+    animation: pulse-soft 4s ease-in-out infinite;
+}
+
+.animate-slide-down {
+    animation: slideDown 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-gradient {
+    background-size: 200% 200%;
+    animation: gradientBG 15s ease infinite;
+}
+
+/* Skeleton Loading Shimmer */
+.skeleton {
+    background: #f1f5f9;
+    background-image: linear-gradient(90deg,
+            rgba(255, 255, 255, 0) 0,
+            rgba(255, 255, 255, 0.4) 20%,
+            rgba(255, 255, 255, 0) 40%,
+            rgba(255, 255, 255, 0) 100%);
+    background-repeat: no-repeat;
+    background-size: 1000px 100%;
+    animation: shimmer 1.5s infinite linear forwards;
+}
+
+/* --------------------------------------------------------------------------
+   Hover Effects
+   -------------------------------------------------------------------------- */
+.hover-lift {
+    transition: transform var(--transition-normal);
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+}
+
+.hover-shadow {
+    transition: box-shadow var(--transition-normal);
+}
+
+.hover-shadow:hover {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* --------------------------------------------------------------------------
+   Background Patterns
+   -------------------------------------------------------------------------- */
+.bg-grid-pattern {
+    background-image:
+        linear-gradient(to right, rgba(10, 25, 47, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(10, 25, 47, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+.bg-dot-pattern {
+    background-image: radial-gradient(rgba(10, 25, 47, 0.08) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.bg-gradient-radial {
+    background: radial-gradient(circle at center, var(--color-surface) 0%, var(--color-background) 100%);
+}
